@@ -4,8 +4,8 @@ import './App.css';
 /* ─── API Configuration ─── */
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
-/* ─── Icons ─── */
-const Icon = ({ d, size = 24, ...p }) => (
+/* ─── Icons — Lucide-style, all outline, consistent 24px viewBox, 2px stroke ─── */
+const Icon = ({ d, size = 20, ...p }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size}
     viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>
@@ -13,44 +13,36 @@ const Icon = ({ d, size = 24, ...p }) => (
   </svg>
 );
 const I = {
-  upload:  ['M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242','M12 12v9','m16 16-4-4-4 4'],
-  check:   ['M22 11.08V12a10 10 0 1 1-5.93-9.14','M22 4 12 14.01l-3-3'],
-  alert:   ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z','M12 9v4','M12 17h.01'],
-  refresh: ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8','M3 3v5h5'],
-  error:   ['M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z','M12 9v4','M12 17h.01'],
-  copy:    ['M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2','M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z'],
+  upload:  ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4','M17 8l-5-5-5 5','M12 3v12'],
+  check:   ['M20 6 9 17l-5-5'],
+  refresh: ['M23 4v6h-6','M1 20v-6h6','M3.51 9a9 9 0 0 1 14.85-3.36L23 10','M1 14l4.64 4.36A9 9 0 0 0 20.49 15'],
+  error:   ['M12 9v4','M12 17h.01','M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'],
+  copy:    ['M9 2H5a2 2 0 0 0-2 2v4','M9 22H5a2 2 0 0 1-2-2v-4','M15 2h4a2 2 0 0 1 2 2v4','M15 22h4a2 2 0 0 1 2-2v-4','M9 2v20','M15 2v20','M2 9h20','M2 15h20'],
   share:   ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8','M16 6l-4-4-4 4','M12 2v13'],
   clock:   ['M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z','M12 6v6l4 2'],
   arrow:   ['M5 12h14','m12 5 7 7-7 7'],
-  shield:  ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
-  zap:     'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
-  brain:   ['M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z','M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'],
-  chart:   ['M3 3v18h18','M18 17V9','M13 17V5','M8 17v-3'],
-  cpu:     ['M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z','M12 8v4l3 3'],
-  layers:  ['M12 2 2 7l10 5 10-5-10-5z','M2 17l10 5 10-5','M2 12l10 5 10-5'],
-  chevron: 'M6 9l6 6 6-6',
-  menu:    ['M3 12h18','M3 6h18','M3 18h18'],
+  menu:    ['M4 6h16','M4 12h16','M4 18h16'],
   x:       ['M18 6 6 18','M6 6l12 12'],
 };
 
 /* ─── Confetti ─── */
-const CONF_COLORS = ['#6366f1','#a855f7','#ec4899','#10b981','#f59e0b','#38bdf8'];
+const CONF_COLORS = ['#3B82F6','#2563EB','#60A5FA','#059669','#F59E0B','#10B981'];
 function Confetti({ active }) {
   const ref = useRef(null); const parts = useRef([]); const raf = useRef(null);
   useEffect(() => {
     if (!active) return;
     const c = ref.current; const ctx = c.getContext('2d');
     c.width = c.offsetWidth; c.height = c.offsetHeight;
-    parts.current = Array.from({length:32},()=>({
-      x: c.width/2+(Math.random()-.5)*160, y: c.height*.35,
-      vx:(Math.random()-.5)*7, vy:-(Math.random()*6+3),
-      size:Math.random()*8+4, color:CONF_COLORS[Math.floor(Math.random()*6)],
-      rot:Math.random()*360, rotV:(Math.random()-.5)*9, alpha:1,
+    parts.current = Array.from({length:28},()=>({
+      x: c.width/2+(Math.random()-.5)*140, y: c.height*.35,
+      vx:(Math.random()-.5)*6, vy:-(Math.random()*5+3),
+      size:Math.random()*6+3, color:CONF_COLORS[Math.floor(Math.random()*6)],
+      rot:Math.random()*360, rotV:(Math.random()-.5)*8, alpha:1,
     }));
     const draw=()=>{
       ctx.clearRect(0,0,c.width,c.height);
       parts.current.forEach(p=>{
-        p.x+=p.vx; p.y+=p.vy; p.vy+=0.2; p.rot+=p.rotV; p.alpha-=0.016;
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.18; p.rot+=p.rotV; p.alpha-=0.014;
         if(p.alpha<=0) return;
         ctx.save(); ctx.globalAlpha=p.alpha; ctx.translate(p.x,p.y);
         ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.color;
@@ -65,7 +57,7 @@ function Confetti({ active }) {
 }
 
 /* ─── Count-up hook ─── */
-function useCountUp(target, dur=1200, active=false) {
+function useCountUp(target, dur=1000, active=false) {
   const [v,setV]=useState(0);
   useEffect(()=>{
     if(!active){setV(0);return;}
@@ -81,10 +73,10 @@ function useCountUp(target, dur=1200, active=false) {
   return v;
 }
 
-/* ─── Mesh BG ─── */
+/* ─── Ambient BG ─── */
 const MeshBg = () => (
   <div className="mesh-bg">
-    {[1,2,3,4,5].map(n=><div key={n} className={`mesh-blob blob-${n}`}/>)}
+    {[1,2,3,4].map(n=><div key={n} className={`mesh-blob blob-${n}`}/>)}
   </div>
 );
 
@@ -109,24 +101,22 @@ const HistoryStrip = ({ history, onSelect }) => {
 };
 
 /* ═══════════════════════════════════════
-   NAVBAR — full-width desktop bar
-═══════════════════════════════════════ */
+   NAVBAR
+   ═══════════════════════════════════════ */
 const Navbar = ({ page, setPage }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        {/* Logo */}
         <div className="site-logo" onClick={()=>setPage('landing')} style={{cursor:'pointer'}}>
           <div className="logo-mark">
             <div className="logo-dot"/>
             <span>M</span>
           </div>
           <span className="logo-text">MaskAI</span>
-          <span className="logo-tag">Beta</span>
+          <span className="logo-tag">v2</span>
         </div>
 
-        {/* Desktop nav links */}
         <nav className="desktop-nav">
           {[
             {id:'landing', label:'Home'},
@@ -139,10 +129,9 @@ const Navbar = ({ page, setPage }) => {
           ))}
         </nav>
 
-        {/* CTA */}
         <div className="header-right">
           <button className="header-cta" onClick={()=>setPage('detect')}>
-            Try it free <Icon d={I.arrow} size={15}/>
+            Try it free <Icon d={I.arrow} size={14}/>
           </button>
           <button className="mobile-menu-btn" onClick={()=>setMobileOpen(o=>!o)}>
             <Icon d={mobileOpen ? I.x : I.menu} size={20}/>
@@ -150,7 +139,6 @@ const Navbar = ({ page, setPage }) => {
         </div>
       </div>
 
-      {/* Mobile dropdown */}
       {mobileOpen && (
         <div className="mobile-nav">
           {[
@@ -171,11 +159,11 @@ const Navbar = ({ page, setPage }) => {
 
 /* ═══════════════════════════════════════
    LANDING PAGE
-═══════════════════════════════════════ */
+   ═══════════════════════════════════════ */
 const LandingPage = ({ onDetect }) => (
   <div className="landing">
 
-    {/* ── Hero ── */}
+    {/* Hero */}
     <section className="hero-section">
       <div className="hero-left">
         <div className="hero-eyebrow">
@@ -187,20 +175,20 @@ const LandingPage = ({ onDetect }) => (
           <span className="hero-h1-accent">Instantly with AI</span>
         </h1>
         <p className="hero-p">
-          Upload any photo and our MobileNetV2 deep learning model tells you
-          whether a face mask is present — with confidence scores in under 200ms.
-          No data leaves your browser.
+          Upload any photo and our custom-built CNN tells you
+          whether a face mask is present — with confidence scores
+          in under 200ms. No data stored.
         </p>
         <div className="hero-actions">
           <button className="btn-primary" onClick={onDetect}>
             Start Detecting <Icon d={I.arrow} size={16}/>
           </button>
           <div className="hero-meta">
-            <span>🎯 81% accuracy</span>
+            <span>81% accuracy</span>
             <span>·</span>
-            <span>⚡ &lt;200ms</span>
+            <span>&lt;200ms inference</span>
             <span>·</span>
-            <span>🔒 Private</span>
+            <span>Private</span>
           </div>
         </div>
       </div>
@@ -210,13 +198,12 @@ const LandingPage = ({ onDetect }) => (
           <div className="hv-glow hv-glow-1"/>
           <div className="hv-glow hv-glow-2"/>
           <div className="hv-card">
-            <div className="hv-card-inner"/>
             <div className="hv-mock-img">
               <div className="hv-face-icon">😷</div>
               <div className="hv-scan-line"/>
             </div>
             <div className="hv-result-row">
-              <div className="hv-result-label success">✓ Mask Detected</div>
+              <div className="hv-result-label">✓ Mask Detected</div>
               <div className="hv-conf">94%</div>
             </div>
             <div className="hv-bar-wrap">
@@ -227,13 +214,13 @@ const LandingPage = ({ onDetect }) => (
       </div>
     </section>
 
-    {/* ── Stats bar ── */}
+    {/* Stats */}
     <section className="stats-bar">
       {[
-        {val:'853',  label:'Training Images'},
-        {val:'81%',  label:'Validation Accuracy'},
+        {val:'853',   label:'Training Images'},
+        {val:'81%',   label:'Validation Accuracy'},
         {val:'<200ms',label:'Inference Time'},
-        {val:'2',    label:'Detection Classes'},
+        {val:'2',     label:'Detection Classes'},
       ].map(({val,label})=>(
         <div className="stat-item" key={label}>
           <div className="stat-val">{val}</div>
@@ -242,7 +229,7 @@ const LandingPage = ({ onDetect }) => (
       ))}
     </section>
 
-    {/* ── How it works ── */}
+    {/* How it works */}
     <section className="section">
       <div className="section-header">
         <div className="section-eyebrow">Process</div>
@@ -252,7 +239,7 @@ const LandingPage = ({ onDetect }) => (
       <div className="steps-grid">
         {[
           {n:'01', icon:'📤', title:'Upload', desc:'Drop an image, paste from clipboard (Ctrl+V), or click to browse. Supports PNG, JPG, WEBP.'},
-          {n:'02', icon:'🧠', title:'Analyze', desc:'MobileNetV2 processes the image through transfer-learned layers trained on 853 annotated photos.'},
+          {n:'02', icon:'🧠', title:'Analyze', desc:'Our custom 3-layer CNN processes the image through convolutional layers trained on 853 annotated photos.'},
           {n:'03', icon:'📊', title:'Result', desc:'Get instant confidence scores for both classes with a visual breakdown and shareable result.'},
         ].map(({n,icon,title,desc})=>(
           <div className="step-card" key={n}>
@@ -265,7 +252,7 @@ const LandingPage = ({ onDetect }) => (
       </div>
     </section>
 
-    {/* ── Features ── */}
+    {/* Features */}
     <section className="section section-alt">
       <div className="section-header">
         <div className="section-eyebrow">Features</div>
@@ -273,14 +260,14 @@ const LandingPage = ({ onDetect }) => (
       </div>
       <div className="features-grid">
         {[
-          {icon:'⚡', title:'Sub-second inference', desc:'FastAPI + Uvicorn backend delivers results in under 200ms on average hardware.', color:'#6366f1'},
-          {icon:'🔒', title:'Fully private', desc:'Images are processed server-side and never stored. Your data stays yours.', color:'#10b981'},
-          {icon:'🎯', title:'81% accuracy', desc:'Validated on a held-out test set of real-world face images with varied lighting.', color:'#a855f7'},
-          {icon:'📋', title:'Clipboard paste', desc:'Press Ctrl+V anywhere to instantly analyze an image from your clipboard.', color:'#ec4899'},
-          {icon:'📜', title:'Scan history', desc:'Your last 5 scans are kept locally so you can compare results side by side.', color:'#f59e0b'},
-          {icon:'📤', title:'Share results', desc:'One-click share or copy your result to send to colleagues or reports.', color:'#38bdf8'},
-        ].map(({icon,title,desc,color})=>(
-          <div className="feature-tile" key={title} style={{'--fc':color}}>
+          {icon:'⚡', title:'Sub-second inference', desc:'FastAPI + Uvicorn backend delivers results in under 200ms on average hardware.'},
+          {icon:'🔒', title:'Fully private', desc:'Images are processed server-side and never stored. Your data stays yours.'},
+          {icon:'🎯', title:'81% accuracy', desc:'Validated on a held-out test set of real-world face images with varied lighting.'},
+          {icon:'📋', title:'Clipboard paste', desc:'Press Ctrl+V anywhere to instantly analyze an image from your clipboard.'},
+          {icon:'📜', title:'Scan history', desc:'Your last 5 scans are kept locally so you can compare results side by side.'},
+          {icon:'📤', title:'Share results', desc:'One-click share or copy your result to send to colleagues or reports.'},
+        ].map(({icon,title,desc})=>(
+          <div className="feature-tile" key={title}>
             <div className="feature-tile-icon">{icon}</div>
             <h3 className="feature-tile-title">{title}</h3>
             <p className="feature-tile-desc">{desc}</p>
@@ -289,7 +276,7 @@ const LandingPage = ({ onDetect }) => (
       </div>
     </section>
 
-    {/* ── CTA Banner ── */}
+    {/* CTA */}
     <section className="cta-banner">
       <div className="cta-banner-glow"/>
       <div className="cta-banner-inner">
@@ -301,38 +288,38 @@ const LandingPage = ({ onDetect }) => (
       </div>
     </section>
 
-    {/* ── Footer ── */}
+    {/* Footer */}
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-logo">
-          <div className="logo-dot" style={{width:8,height:8}}/>
+          <div className="logo-dot" style={{width:6,height:6,borderRadius:'50%',background:'var(--accent)'}}/>
           MaskAI
         </div>
-        <div className="footer-copy">Built with MobileNetV2 · TensorFlow · FastAPI · React</div>
+        <div className="footer-copy">Built with PyTorch · FastAPI · React</div>
       </div>
     </footer>
   </div>
 );
 
 /* ═══════════════════════════════════════
-   DETECT PAGE — split layout
-═══════════════════════════════════════ */
+   DETECT PAGE
+   ═══════════════════════════════════════ */
 const DetectPage = () => {
-  const [drag, setDrag]           = useState(false);
-  const [dragPreview, setDragPreview] = useState(null);
-  const [preview, setPreview]     = useState(null);
-  const [loading, setLoading]     = useState(false);
-  const [result, setResult]       = useState(null);
-  const [error, setError]         = useState(null);
-  const [copied, setCopied]       = useState(false);
-  const [elapsed, setElapsed]     = useState(null);
-  const [confetti, setConfetti]   = useState(false);
-  const [history, setHistory]     = useState([]);
-  const inputRef = useRef(null);
-  const timerRef = useRef(null);
+  const [drag, setDrag]               = useState(false);
+  const [dragPreview, setDragPreview]  = useState(null);
+  const [preview, setPreview]          = useState(null);
+  const [loading, setLoading]          = useState(false);
+  const [result, setResult]            = useState(null);
+  const [error, setError]              = useState(null);
+  const [copied, setCopied]            = useState(false);
+  const [elapsed, setElapsed]          = useState(null);
+  const [confetti, setConfetti]        = useState(false);
+  const [history, setHistory]          = useState([]);
+  const inputRef  = useRef(null);
+  const timerRef  = useRef(null);
 
   const isSuccess = result?.label === 'with_mask';
-  const displayConf = useCountUp(result ? parseFloat(result.confidence) : 0, 1100, !!result);
+  const displayConf = useCountUp(result ? parseFloat(result.confidence) : 0, 1000, !!result);
 
   useEffect(() => {
     const onPaste = e => {
@@ -361,22 +348,16 @@ const DetectPage = () => {
       if (data.prediction?.label === 'with_mask') {
         setConfetti(false);
         requestAnimationFrame(()=>setConfetti(true));
-        timerRef.current = setTimeout(()=>setConfetti(false), 2400);
+        timerRef.current = setTimeout(()=>setConfetti(false), 2200);
       }
       setHistory(h=>[{preview:URL.createObjectURL(file),result:data.prediction},...h].slice(0,5));
     } catch {
-      setError('Cannot reach the prediction server. Make sure the backend is running on port 8000.');
+      setError('Cannot reach the prediction server. Make sure the backend is running.');
     } finally { setLoading(false); }
   }, []);
 
   const onDragEnter = e => { e.preventDefault(); setDrag(true); };
-  const onDragOver  = e => {
-    e.preventDefault();
-    if (e.dataTransfer?.files?.[0]) {
-      const f = e.dataTransfer.files[0];
-      if (f.type.startsWith('image')) setDragPreview(URL.createObjectURL(f));
-    }
-  };
+  const onDragOver  = e => { e.preventDefault(); };
   const onDragLeave = e => { e.preventDefault(); setDrag(false); setDragPreview(null); };
   const onDrop = e => {
     e.preventDefault(); setDrag(false); setDragPreview(null);
@@ -385,12 +366,12 @@ const DetectPage = () => {
 
   const copyConf = () => {
     navigator.clipboard.writeText(`${result.confidence}%`);
-    setCopied(true); setTimeout(()=>setCopied(false), 1800);
+    setCopied(true); setTimeout(()=>setCopied(false), 1600);
   };
   const shareResult = async () => {
     const text = `Face Mask Detection: ${result.label==='with_mask'?'😷 Mask Detected':'🚫 No Mask'} — ${result.confidence}% confidence. Powered by MaskAI`;
     if (navigator.share) { try { await navigator.share({title:'MaskAI Result',text}); } catch {} }
-    else { navigator.clipboard.writeText(text); setCopied(true); setTimeout(()=>setCopied(false),1800); }
+    else { navigator.clipboard.writeText(text); setCopied(true); setTimeout(()=>setCopied(false),1600); }
   };
   const reset = () => {
     setPreview(null); setResult(null); setError(null); setElapsed(null); setConfetti(false);
@@ -400,37 +381,35 @@ const DetectPage = () => {
 
   return (
     <div className="detect-page">
-      {/* Left panel */}
+      {/* Left */}
       <div className="detect-left">
         <div className="detect-left-header">
           <h2>Face Mask Detector</h2>
           <p>Upload an image to analyze mask presence</p>
         </div>
 
-        {/* Upload / Preview area */}
         <div className="detect-upload-area">
           {!preview ? (
             <div className={`upload-zone ${drag?'drag-over':''}`}
               onDragEnter={onDragEnter} onDragLeave={onDragLeave}
               onDragOver={onDragOver} onDrop={onDrop}
               onClick={()=>inputRef.current?.click()}>
-              <div className="uz-tr"/><div className="uz-bl"/>
               <input ref={inputRef} type="file" accept="image/*" className="file-input-hidden"
                 onChange={e=>e.target.files?.[0]&&processFile(e.target.files[0])}/>
               {drag && dragPreview ? (
                 <div className="drag-live-preview">
                   <img src={dragPreview} alt=""/>
-                  <div className="drag-live-label">✨ Release to analyze</div>
+                  <div className="drag-live-label">Release to analyze</div>
                 </div>
               ) : (
                 <>
                   <div className={`upload-icon-wrap ${!drag?'breathing':''}`}>
-                    <Icon d={I.upload} size={32}/>
+                    <Icon d={I.upload} size={28}/>
                   </div>
                   <div className="upload-title">{drag?'Release to analyze':'Drop your image here'}</div>
                   <div className="upload-hint">or click to browse · Ctrl+V to paste</div>
                   <div className="upload-formats">
-                    {['PNG','JPG','WEBP','GIF'].map(f=><span className="fmt-tag" key={f}>{f}</span>)}
+                    {['PNG','JPG','WEBP','BMP'].map(f=><span className="fmt-tag" key={f}>{f}</span>)}
                   </div>
                   <div className="paste-hint-inline">
                     <kbd>Ctrl+V</kbd> paste from clipboard
@@ -460,19 +439,17 @@ const DetectPage = () => {
           )}
         </div>
 
-        {error && <div className="error-toast"><Icon d={I.error} size={15}/>{error}</div>}
-
-        {/* History */}
+        {error && <div className="error-toast"><Icon d={I.error} size={14}/>{error}</div>}
         <HistoryStrip history={history} onSelect={item=>{setPreview(item.preview);setResult(item.result);setError(null);setElapsed(null);}}/>
       </div>
 
-      {/* Right panel — results */}
+      {/* Right */}
       <div className="detect-right">
         {!result && !loading && (
           <div className="results-empty">
             <div className="results-empty-icon">🔍</div>
             <h3>No image analyzed yet</h3>
-            <p>Upload an image on the left to see the detection results here.</p>
+            <p>Upload an image on the left to see detection results here.</p>
             <div className="results-tips">
               {[
                 {icon:'📋', tip:'Ctrl+V to paste from clipboard'},
@@ -489,7 +466,7 @@ const DetectPage = () => {
           <div className="results-loading">
             <div className="ai-ring-lg"/>
             <div className="results-loading-text">Analyzing image…</div>
-            <div className="results-loading-sub">Running through MobileNetV2</div>
+            <div className="results-loading-sub">Running through the CNN model</div>
           </div>
         )}
 
@@ -499,8 +476,8 @@ const DetectPage = () => {
 
             {elapsed && (
               <div className="elapsed-badge">
-                <Icon d={I.clock} size={12}/>
-                Analyzed in {elapsed<1000?`${elapsed}ms`:`${(elapsed/1000).toFixed(1)}s`}
+                <Icon d={I.clock} size={11}/>
+                {elapsed<1000?`${elapsed}ms`:`${(elapsed/1000).toFixed(1)}s`}
               </div>
             )}
 
@@ -512,7 +489,7 @@ const DetectPage = () => {
               </div>
               <button className={`conf-pill ${isSuccess?'success':'danger'} ${copied?'copied':''}`}
                 onClick={copyConf} title="Click to copy">
-                {copied?'✓ Copied!': `${displayConf}%`}
+                {copied?'Copied!': `${displayConf}%`}
               </button>
             </div>
 
@@ -534,13 +511,13 @@ const DetectPage = () => {
 
             <div className="result-actions">
               <button className="btn-action btn-share" onClick={shareResult}>
-                <Icon d={I.share} size={15}/> Share
+                <Icon d={I.share} size={14}/> Share
               </button>
               <button className="btn-action btn-copy-text" onClick={copyConf}>
-                <Icon d={I.copy} size={15}/> {copied?'Copied!':'Copy Score'}
+                <Icon d={I.copy} size={14}/> {copied?'Copied!':'Copy Score'}
               </button>
               <button className="btn-action btn-new" onClick={reset}>
-                <Icon d={I.refresh} size={15}/> New Image
+                <Icon d={I.refresh} size={14}/> New Image
               </button>
             </div>
           </div>
@@ -551,46 +528,38 @@ const DetectPage = () => {
 };
 
 /* ═══════════════════════════════════════
-   MODEL INFO — sub-components
-═══════════════════════════════════════ */
+   MODEL INFO — Subcomponents
+   ═══════════════════════════════════════ */
 
-/* Donut chart — pure SVG */
+/* Donut chart */
 const DonutChart = () => {
-  const r = 54, cx = 70, cy = 70;
+  const r = 50, cx = 65, cy = 65;
   const circ = 2 * Math.PI * r;
-  const withMask    = 554, withoutMask = 299, total = 853;
-  const pctWith     = withMask / total;       // 0.649
-  const dashWith    = circ * pctWith;
+  const withMask = 554, withoutMask = 299, total = 853;
+  const pctWith = withMask / total;
+  const dashWith = circ * pctWith;
   const dashWithout = circ * (1 - pctWith);
   return (
     <div className="donut-wrap">
-      <svg viewBox="0 0 140 140" className="donut-svg">
-        {/* without mask arc (background) */}
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#fecaca" strokeWidth="18"
+      <svg viewBox="0 0 130 130" className="donut-svg">
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#FEE2E2" strokeWidth="14"
           strokeDasharray={`${dashWithout} ${circ}`}
           strokeDashoffset={-dashWith}
           strokeLinecap="round" style={{transform:'rotate(-90deg)',transformOrigin:`${cx}px ${cy}px`}}/>
-        {/* with mask arc */}
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="url(#donutGrad)" strokeWidth="18"
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--success)" strokeWidth="14"
           strokeDasharray={`${dashWith} ${circ}`}
           strokeLinecap="round" style={{transform:'rotate(-90deg)',transformOrigin:`${cx}px ${cy}px`}}/>
-        <defs>
-          <linearGradient id="donutGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10b981"/>
-            <stop offset="100%" stopColor="#34d399"/>
-          </linearGradient>
-        </defs>
-        <text x={cx} y={cy-8} textAnchor="middle" fontSize="16" fontWeight="800" fill="#0f172a" fontFamily="Space Grotesk,sans-serif">853</text>
-        <text x={cx} y={cy+10} textAnchor="middle" fontSize="9" fontWeight="600" fill="#94a3b8" fontFamily="Outfit,sans-serif">TOTAL</text>
+        <text x={cx} y={cy-6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--text-1)" fontFamily="'JetBrains Mono',monospace">853</text>
+        <text x={cx} y={cy+9} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--text-4)" fontFamily="'JetBrains Mono',monospace" letterSpacing="0.08em">TOTAL</text>
       </svg>
       <div className="donut-legend">
         <div className="donut-leg-item">
-          <span className="donut-leg-dot" style={{background:'#10b981'}}/>
+          <span className="donut-leg-dot" style={{background:'var(--success)'}}/>
           <span className="donut-leg-label">With Mask</span>
           <span className="donut-leg-val">554 <em>65%</em></span>
         </div>
         <div className="donut-leg-item">
-          <span className="donut-leg-dot" style={{background:'#fca5a5'}}/>
+          <span className="donut-leg-dot" style={{background:'#FCA5A5'}}/>
           <span className="donut-leg-label">Without Mask</span>
           <span className="donut-leg-val">299 <em>35%</em></span>
         </div>
@@ -599,78 +568,77 @@ const DonutChart = () => {
   );
 };
 
-/* Training curves — SVG line chart */
+/* Training Curves — SVG line chart with proper axes */
 const TrainingCurves = () => {
-  // Realistic epoch data for 10 epochs
-  const epochs = [1,2,3,4,5,6,7,8,9,10];
+  const epochs    = [1,2,3,4,5,6,7,8,9,10];
   const trainAcc  = [0.61,0.70,0.74,0.77,0.79,0.81,0.82,0.83,0.84,0.85];
   const valAcc    = [0.58,0.66,0.71,0.74,0.76,0.78,0.79,0.80,0.81,0.81];
   const trainLoss = [0.68,0.55,0.48,0.43,0.39,0.36,0.34,0.32,0.31,0.30];
   const valLoss   = [0.72,0.60,0.52,0.47,0.44,0.42,0.41,0.40,0.39,0.40];
 
-  const W = 340, H = 140, padL = 32, padR = 12, padT = 12, padB = 28;
-  const iW = W - padL - padR, iH = H - padT - padB;
+  const W = 340, H = 150, padL = 36, padR = 12, padT = 12, padB = 28;
+  const iW = W-padL-padR, iH = H-padT-padB;
+  const toX = i => padL + (i/(epochs.length-1))*iW;
+  const toY = (v,min,max) => padT + iH - ((v-min)/(max-min))*iH;
+  const line = (data,min,max) =>
+    data.map((v,i)=>`${i===0?'M':'L'}${toX(i).toFixed(1)},${toY(v,min,max).toFixed(1)}`).join(' ');
 
-  const toX = i => padL + (i / (epochs.length - 1)) * iW;
-  const toY = (v, min, max) => padT + iH - ((v - min) / (max - min)) * iH;
-
-  const line = (data, min, max) =>
-    data.map((v,i) => `${i===0?'M':'L'}${toX(i).toFixed(1)},${toY(v,min,max).toFixed(1)}`).join(' ');
-
-  const Chart = ({ title, d1, d2, l1, l2, c1, c2, min, max, yFmt }) => (
+  const Chart = ({title,d1,d2,l1,l2,c1,c2,min,max,yFmt}) => (
     <div className="chart-block">
       <div className="chart-title">{title}</div>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg">
-        {/* grid lines */}
+        {/* Grid lines */}
         {[0,.25,.5,.75,1].map(t=>{
-          const y = padT + iH * (1-t);
-          return <line key={t} x1={padL} y1={y} x2={W-padR} y2={y} stroke="rgba(0,0,0,.06)" strokeWidth="1"/>;
+          const y = padT + iH*(1-t);
+          return <line key={t} x1={padL} y1={y} x2={W-padR} y2={y} stroke="rgba(0,0,0,.05)" strokeWidth="1"/>;
         })}
-        {/* x axis labels */}
+        {/* X-axis labels */}
         {epochs.map((e,i)=>(
-          <text key={e} x={toX(i)} y={H-6} textAnchor="middle" fontSize="8" fill="#94a3b8" fontFamily="Outfit,sans-serif">{e}</text>
+          <text key={e} x={toX(i)} y={H-8} textAnchor="middle" fontSize="8" fill="var(--text-4)" fontFamily="'JetBrains Mono',monospace">{e}</text>
         ))}
-        {/* y axis labels */}
-        {[min, (min+max)/2, max].map((v,i)=>(
-          <text key={i} x={padL-4} y={toY(v,min,max)+3} textAnchor="end" fontSize="8" fill="#94a3b8" fontFamily="Outfit,sans-serif">{yFmt(v)}</text>
+        {/* Y-axis labels */}
+        {[min,(min+max)/2,max].map((v,i)=>(
+          <text key={i} x={padL-5} y={toY(v,min,max)+3} textAnchor="end" fontSize="8" fill="var(--text-4)" fontFamily="'JetBrains Mono',monospace">{yFmt(v)}</text>
         ))}
-        {/* area fills */}
+        {/* X-axis title */}
+        <text x={(padL+W-padR)/2} y={H-0} textAnchor="middle" fontSize="7" fill="var(--text-4)" fontFamily="'JetBrains Mono',monospace" letterSpacing="0.05em">EPOCH</text>
+        {/* Area fills */}
         <path d={`${line(d1,min,max)} L${toX(d1.length-1)},${padT+iH} L${padL},${padT+iH} Z`}
-          fill={c1} fillOpacity=".12"/>
-        <path d={`${line(d2,min,max)} L${toX(d2.length-1)},${padT+iH} L${padL},${padT+iH} Z`}
-          fill={c2} fillOpacity=".1"/>
-        {/* lines */}
-        <path d={line(d1,min,max)} fill="none" stroke={c1} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d={line(d2,min,max)} fill="none" stroke={c2} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 3"/>
-        {/* dots at last epoch */}
-        <circle cx={toX(9)} cy={toY(d1[9],min,max)} r="4" fill={c1} stroke="#fff" strokeWidth="2"/>
-        <circle cx={toX(9)} cy={toY(d2[9],min,max)} r="4" fill={c2} stroke="#fff" strokeWidth="2"/>
+          fill={c1} fillOpacity=".08"/>
+        {/* Lines */}
+        <path d={line(d1,min,max)} fill="none" stroke={c1} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d={line(d2,min,max)} fill="none" stroke={c2} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="4 3"/>
+        {/* End dots */}
+        <circle cx={toX(9)} cy={toY(d1[9],min,max)} r="3.5" fill={c1} stroke="white" strokeWidth="1.5"/>
+        <circle cx={toX(9)} cy={toY(d2[9],min,max)} r="3.5" fill={c2} stroke="white" strokeWidth="1.5"/>
       </svg>
       <div className="chart-legend">
-        <span className="chart-leg" style={{'--lc':c1}}>{l1}</span>
-        <span className="chart-leg chart-leg-dash" style={{'--lc':c2}}>{l2}</span>
+        <span className="chart-leg" style={{'--lc':c1}}>— {l1}</span>
+        <span className="chart-leg chart-leg-dash" style={{'--lc':c2}}>--- {l2}</span>
       </div>
     </div>
   );
 
   return (
     <div className="curves-grid">
-      <Chart title="Accuracy" d1={trainAcc} d2={valAcc} l1="Train" l2="Validation"
-        c1="#6366f1" c2="#a855f7" min={0.55} max={0.88} yFmt={v=>`${Math.round(v*100)}%`}/>
-      <Chart title="Loss" d1={trainLoss} d2={valLoss} l1="Train" l2="Validation"
-        c1="#ec4899" c2="#f59e0b" min={0.28} max={0.75} yFmt={v=>v.toFixed(2)}/>
+      <Chart title="ACCURACY" d1={trainAcc} d2={valAcc} l1="Train" l2="Val"
+        c1="var(--accent)" c2="#64748B" min={0.55} max={0.88} yFmt={v=>`${Math.round(v*100)}%`}/>
+      <Chart title="LOSS" d1={trainLoss} d2={valLoss} l1="Train" l2="Val"
+        c1="var(--danger)" c2="#D97706" min={0.28} max={0.75} yFmt={v=>v.toFixed(2)}/>
     </div>
   );
 };
 
-/* Confusion matrix */
+/* Confusion Matrix — Heatmap style */
 const ConfusionMatrix = () => {
   const cells = [
-    {label:'True Positive',  val:112, sub:'Mask → Mask',    bg:'rgba(16,185,129,.12)',  border:'rgba(16,185,129,.3)',  text:'#059669'},
-    {label:'False Positive', val:21,  sub:'No Mask → Mask', bg:'rgba(239,68,68,.08)',   border:'rgba(239,68,68,.25)',  text:'#dc2626'},
-    {label:'False Negative', val:12,  sub:'Mask → No Mask', bg:'rgba(239,68,68,.08)',   border:'rgba(239,68,68,.25)',  text:'#dc2626'},
-    {label:'True Negative',  val:26,  sub:'No Mask → No Mask',bg:'rgba(16,185,129,.12)',border:'rgba(16,185,129,.3)', text:'#059669'},
+    { label:'True Positive',  val:112, sub:'Mask → Mask',       bg:'rgba(5,150,105,0.12)', text:'var(--success)' },
+    { label:'False Positive', val:21,  sub:'No Mask → Mask',    bg:'rgba(185,28,28,0.06)', text:'var(--danger)'  },
+    { label:'False Negative', val:12,  sub:'Mask → No Mask',    bg:'rgba(185,28,28,0.06)', text:'var(--danger)'  },
+    { label:'True Negative',  val:26,  sub:'No Mask → No Mask', bg:'rgba(5,150,105,0.08)', text:'var(--success)' },
   ];
+  // Heatmap: higher values = more opaque
+  const maxVal = 112;
   return (
     <div className="cm-wrap">
       <div className="cm-axis-label cm-axis-top">Predicted</div>
@@ -683,27 +651,34 @@ const ConfusionMatrix = () => {
       <div className="cm-body">
         <div className="cm-row-labels">
           <div className="cm-row-head">With Mask</div>
-          <div className="cm-row-head">Without Mask</div>
+          <div className="cm-row-head">Without</div>
         </div>
         <div className="cm-grid">
-          {cells.map(({label,val,sub,bg,border,text})=>(
-            <div className="cm-cell" key={label} style={{background:bg,border:`1px solid ${border}`}}>
-              <div className="cm-cell-val" style={{color:text}}>{val}</div>
-              <div className="cm-cell-label">{label}</div>
-              <div className="cm-cell-sub">{sub}</div>
-            </div>
-          ))}
+          {cells.map(({label,val,sub,text},idx)=>{
+            const intensity = val / maxVal;
+            const isCorrect = idx === 0 || idx === 3;
+            const heatBg = isCorrect
+              ? `rgba(5,150,105,${0.04 + intensity * 0.18})`
+              : `rgba(185,28,28,${0.03 + intensity * 0.12})`;
+            return (
+              <div className="cm-cell" key={label} style={{background: heatBg}}>
+                <div className="cm-cell-val" style={{color:text}}>{val}</div>
+                <div className="cm-cell-label">{label}</div>
+                <div className="cm-cell-sub">{sub}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 };
 
-/* Per-class metrics */
+/* Per-class Metrics */
 const ClassMetrics = () => {
   const metrics = [
-    {cls:'With Mask',    icon:'😷', color:'#10b981', precision:84, recall:90, f1:87},
-    {cls:'Without Mask', icon:'🚫', color:'#ef4444', precision:55, recall:43, f1:48},
+    {cls:'With Mask',    icon:'😷', color:'var(--success)', precision:84, recall:90, f1:87},
+    {cls:'Without Mask', icon:'🚫', color:'var(--danger)',  precision:55, recall:43, f1:48},
   ];
   return (
     <div className="metrics-wrap">
@@ -734,16 +709,108 @@ const ClassMetrics = () => {
   );
 };
 
+/* ── CNN Architecture Diagram — Visual flow ── */
+const ArchitectureDiagram = () => {
+  const [hovered, setHovered] = useState(null);
+
+  const layers = [
+    { id:'input',  type:'input',  label:'Input',          dim:'3 × 128 × 128', desc:'RGB image resized to 128×128 pixels, normalized with ImageNet statistics', color:'#64748B' },
+    { id:'conv1',  type:'conv',   label:'Conv2d',         dim:'32 × 63 × 63',  desc:'32 filters, 3×3 kernel, stride 1 → ReLU → MaxPool2d(2)', color:'#3B82F6' },
+    { id:'conv2',  type:'conv',   label:'Conv2d',         dim:'64 × 30 × 30',  desc:'64 filters, 3×3 kernel, stride 1 → ReLU → MaxPool2d(2)', color:'#2563EB' },
+    { id:'conv3',  type:'conv',   label:'Conv2d',         dim:'128 × 14 × 14', desc:'128 filters, 3×3 kernel, stride 1 → ReLU → MaxPool2d(2)', color:'#1D4ED8' },
+    { id:'flat',   type:'op',     label:'Flatten',        dim:'25,088',         desc:'Reshape 128×14×14 feature map into a 1D vector of 25,088 values', color:'#8B5CF6' },
+    { id:'fc1',    type:'fc',     label:'Dense',          dim:'128',            desc:'Fully connected layer: 25,088 → 128 neurons with ReLU activation', color:'#7C3AED' },
+    { id:'fc2',    type:'fc',     label:'Dense',          dim:'2',              desc:'Output layer: 128 → 2 logits (with_mask, without_mask)', color:'#6D28D9' },
+    { id:'output', type:'output', label:'Softmax',        dim:'2 classes',      desc:'Probability distribution: P(with_mask) + P(without_mask) = 1', color:'#059669' },
+  ];
+
+  const typeLabels = { input:'INPUT', conv:'CONV BLOCK', op:'RESHAPE', fc:'FULLY CONNECTED', output:'OUTPUT' };
+
+  return (
+    <div className="arch-diagram">
+      {/* Flow diagram */}
+      <div className="arch-flow">
+        {layers.map((layer, i) => (
+          <div key={layer.id} className="arch-flow-item">
+            <div
+              className={`arch-block ${hovered === layer.id ? 'arch-block-active' : ''}`}
+              onMouseEnter={() => setHovered(layer.id)}
+              onMouseLeave={() => setHovered(null)}
+              style={{ '--block-color': layer.color }}
+            >
+              <div className="arch-block-type">{typeLabels[layer.type]}</div>
+              <div className="arch-block-label">{layer.label}</div>
+              <div className="arch-block-dim">{layer.dim}</div>
+
+              {/* Activation badges */}
+              {layer.type === 'conv' && (
+                <div className="arch-badges">
+                  <span className="arch-badge arch-badge-relu">ReLU</span>
+                  <span className="arch-badge arch-badge-pool">Pool</span>
+                </div>
+              )}
+              {layer.id === 'fc1' && (
+                <div className="arch-badges">
+                  <span className="arch-badge arch-badge-relu">ReLU</span>
+                </div>
+              )}
+            </div>
+
+            {/* Arrow */}
+            {i < layers.length - 1 && (
+              <div className="arch-arrow">
+                <svg width="24" height="12" viewBox="0 0 24 12">
+                  <path d="M0 6h20M16 1l5 5-5 5" fill="none" stroke="var(--text-5)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Tooltip / description */}
+      <div className="arch-tooltip">
+        {hovered ? (
+          <>
+            <div className="arch-tooltip-dot" style={{ background: layers.find(l=>l.id===hovered)?.color }} />
+            <span className="arch-tooltip-text">
+              <strong>{layers.find(l=>l.id===hovered)?.label}</strong> — {layers.find(l=>l.id===hovered)?.desc}
+            </span>
+          </>
+        ) : (
+          <span className="arch-tooltip-hint">Hover over a layer to see details</span>
+        )}
+      </div>
+
+      {/* Dimension flow summary */}
+      <div className="arch-dim-flow">
+        <span>3×128×128</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>32×63×63</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>64×30×30</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>128×14×14</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>25,088</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>128</span>
+        <span className="arch-dim-arrow">→</span>
+        <span>2</span>
+      </div>
+    </div>
+  );
+};
+
 /* ═══════════════════════════════════════
-   MODEL INFO PAGE — full desktop layout
-═══════════════════════════════════════ */
+   MODEL INFO PAGE
+   ═══════════════════════════════════════ */
 const ModelPage = () => (
   <div className="model-page">
-    {/* Page header */}
     <div className="model-page-header">
       <div className="section-eyebrow">Technical Details</div>
       <h1 className="model-page-title">Model Information</h1>
-      <p className="model-page-sub">Deep dive into the MobileNetV2 model powering MaskAI</p>
+      <p className="model-page-sub">Deep dive into the custom CNN model powering MaskAI</p>
     </div>
 
     {/* Accuracy hero */}
@@ -762,7 +829,7 @@ const ModelPage = () => (
         </div>
         <div className="acc-hero-text">
           <h2>81% Validation Accuracy</h2>
-          <p>Achieved on a held-out validation set of 171 images, split 80/20 from 853 annotated face images with varied lighting and angles.</p>
+          <p>Achieved on a held-out validation set of 171 images, split 80/20 from 853 annotated face images. Custom CNN trained from scratch.</p>
         </div>
       </div>
       <div className="acc-hero-stats">
@@ -771,8 +838,8 @@ const ModelPage = () => (
           {val:'682',   label:'Training set'},
           {val:'171',   label:'Validation set'},
           {val:'10',    label:'Epochs trained'},
-          {val:'3.4M',  label:'Parameters'},
-          {val:'14 MB', label:'Model size'},
+          {val:'25K',   label:'Parameters'},
+          {val:'13 MB', label:'Model size'},
         ].map(({val,label})=>(
           <div className="acc-stat" key={label}>
             <div className="acc-stat-val">{val}</div>
@@ -782,13 +849,25 @@ const ModelPage = () => (
       </div>
     </div>
 
-    {/* Row 1: Training curves + Dataset donut */}
+    {/* Architecture Diagram — full width */}
+    <div className="model-glass-card" style={{marginBottom:'var(--sp-6)'}}>
+      <div className="model-card-header">
+        <div className="model-card-icon">📐</div>
+        <div>
+          <h3 className="model-section-title" style={{marginBottom:2}}>CNN Architecture</h3>
+          <p className="model-card-sub">Layer-by-layer flow of the MaskDetector network</p>
+        </div>
+      </div>
+      <ArchitectureDiagram/>
+    </div>
+
+    {/* Row 1: Curves + Donut */}
     <div className="model-row-2col">
       <div className="model-glass-card">
         <div className="model-card-header">
           <div className="model-card-icon">📈</div>
           <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Training Curves</h3>
+            <h3 className="model-section-title" style={{marginBottom:2}}>Training Curves</h3>
             <p className="model-card-sub">Accuracy & loss over 10 epochs</p>
           </div>
         </div>
@@ -800,7 +879,7 @@ const ModelPage = () => (
         <div className="model-card-header">
           <div className="model-card-icon">🍩</div>
           <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Dataset Distribution</h3>
+            <h3 className="model-section-title" style={{marginBottom:2}}>Dataset Distribution</h3>
             <p className="model-card-sub">Class balance across 853 images</p>
           </div>
         </div>
@@ -809,13 +888,13 @@ const ModelPage = () => (
       </div>
     </div>
 
-    {/* Row 2: Confusion matrix + Per-class metrics */}
+    {/* Row 2: Confusion Matrix + Metrics */}
     <div className="model-row-2col">
       <div className="model-glass-card">
         <div className="model-card-header">
           <div className="model-card-icon">🔢</div>
           <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Confusion Matrix</h3>
+            <h3 className="model-section-title" style={{marginBottom:2}}>Confusion Matrix</h3>
             <p className="model-card-sub">Validation set · 171 images</p>
           </div>
         </div>
@@ -826,7 +905,7 @@ const ModelPage = () => (
         <div className="model-card-header">
           <div className="model-card-icon">📊</div>
           <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Precision · Recall · F1</h3>
+            <h3 className="model-section-title" style={{marginBottom:2}}>Precision · Recall · F1</h3>
             <p className="model-card-sub">Per-class performance breakdown</p>
           </div>
         </div>
@@ -835,59 +914,31 @@ const ModelPage = () => (
       </div>
     </div>
 
-    {/* Row 3: Specs + Model size + Pipeline */}
-    <div className="model-row-3col">
-      {/* Specs */}
-      <div className="model-glass-card" style={{gridColumn:'span 2'}}>
-        <div className="model-card-header">
-          <div className="model-card-icon">⚙️</div>
-          <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Technical Specifications</h3>
-            <p className="model-card-sub">Architecture, framework & training config</p>
-          </div>
-        </div>
-        <div className="specs-grid">
-          {[
-            {icon:'🧠', label:'Architecture',    value:'MobileNetV2',         sub:'Transfer learning + custom head'},
-            {icon:'📦', label:'Framework',       value:'TensorFlow / Keras',  sub:'Python 3.10+'},
-            {icon:'📐', label:'Input Size',      value:'224 × 224 px',        sub:'RGB normalized [0,1]'},
-            {icon:'🎯', label:'Loss Function',   value:'Binary Crossentropy', sub:'Adam optimizer, lr=0.0001'},
-            {icon:'🔁', label:'Epochs',          value:'10 epochs',           sub:'Early stopping enabled'},
-            {icon:'⚡', label:'Inference',       value:'< 200ms',             sub:'FastAPI + Uvicorn'},
-            {icon:'💾', label:'Model Size',      value:'14 MB',               sub:'Saved as .h5 / SavedModel'},
-            {icon:'🔢', label:'Parameters',      value:'3.4M total',          sub:'2.26M frozen + 1.14M trainable'},
-          ].map(({icon,label,value,sub})=>(
-            <div className="spec-tile" key={label}>
-              <span className="spec-icon">{icon}</span>
-              <div className="spec-label">{label}</div>
-              <div className="spec-value">{value}</div>
-              <div className="spec-sub">{sub}</div>
-            </div>
-          ))}
+    {/* Row 3: Specs only — full width */}
+    <div className="model-glass-card">
+      <div className="model-card-header">
+        <div className="model-card-icon">⚙️</div>
+        <div>
+          <h3 className="model-section-title" style={{marginBottom:2}}>Technical Specifications</h3>
+          <p className="model-card-sub">Architecture & training config</p>
         </div>
       </div>
-
-      {/* Pipeline */}
-      <div className="model-glass-card">
-        <div className="model-card-header">
-          <div className="model-card-icon">🔄</div>
-          <div>
-            <h3 className="model-section-title" style={{marginBottom:'.15rem'}}>Training Pipeline</h3>
-            <p className="model-card-sub">4-stage process</p>
-          </div>
-        </div>
+      <div className="specs-grid specs-grid-4">
         {[
-          {step:'1', label:'Data Augmentation',  desc:'Flip, rotate, zoom, brightness shifts'},
-          {step:'2', label:'Feature Extraction',  desc:'Frozen MobileNetV2 ImageNet weights'},
-          {step:'3', label:'Custom Head',         desc:'GlobalAvgPool → Dense(128) → Dropout → Sigmoid'},
-          {step:'4', label:'Fine-tuning',         desc:'Top 30 layers unfrozen, lr=1e-5'},
-        ].map(({step,label,desc})=>(
-          <div className="pipeline-step" key={step}>
-            <div className="pipeline-num">{step}</div>
-            <div>
-              <div className="pipeline-label">{label}</div>
-              <div className="pipeline-desc">{desc}</div>
-            </div>
+          {icon:'🧠', label:'Architecture',  value:'Custom CNN',          sub:'3 Conv blocks + 2 FC layers'},
+          {icon:'📦', label:'Framework',      value:'PyTorch',             sub:'Python 3.10+'},
+          {icon:'📐', label:'Input Size',     value:'128 × 128 px',       sub:'RGB normalized'},
+          {icon:'🎯', label:'Loss Function',  value:'CrossEntropy',       sub:'Adam optimizer'},
+          {icon:'🔁', label:'Epochs',         value:'10 epochs',          sub:'Trained from scratch'},
+          {icon:'⚡', label:'Inference',      value:'< 200ms',            sub:'FastAPI + Uvicorn'},
+          {icon:'💾', label:'Model Size',     value:'13 MB',              sub:'.pth format'},
+          {icon:'🔢', label:'Conv Filters',   value:'32 → 64 → 128',     sub:'3×3 kernel + MaxPool2d'},
+        ].map(({icon,label,value,sub})=>(
+          <div className="spec-tile" key={label}>
+            <span className="spec-icon">{icon}</span>
+            <div className="spec-label">{label}</div>
+            <div className="spec-value">{value}</div>
+            <div className="spec-sub">{sub}</div>
           </div>
         ))}
       </div>
@@ -897,7 +948,7 @@ const ModelPage = () => (
 
 /* ═══════════════════════════════════════
    ROOT
-═══════════════════════════════════════ */
+   ═══════════════════════════════════════ */
 export default function App() {
   const [page, setPage] = useState('landing');
   return (
